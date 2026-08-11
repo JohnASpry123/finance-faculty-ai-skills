@@ -1,0 +1,4 @@
+interface:
+  display_name: "EPS Dilution Bridge"
+  short_description: "Audited EPS dilution bridges"
+  default_prompt: "Use $eps-dilution-bridge to reconcile basic shares, dilution, and diluted EPS."

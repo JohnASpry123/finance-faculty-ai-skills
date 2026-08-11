@@ -1,0 +1,4 @@
+interface:
+  display_name: "Finance Course Formula Sheets"
+  short_description: "Validated finance formula and ratio guides"
+  default_prompt: "Use $build-finance-course-formula-sheets to create a validated, student-ready formula sheet from my finance course materials."

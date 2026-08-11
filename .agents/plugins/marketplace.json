@@ -1,0 +1,20 @@
+{
+  "name": "finance-faculty",
+  "interface": {
+    "displayName": "Finance Faculty"
+  },
+  "plugins": [
+    {
+      "name": "finance-faculty-ai-skills",
+      "source": {
+        "source": "local",
+        "path": "./plugins/finance-faculty-ai-skills"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Education"
+    }
+  ]
+}

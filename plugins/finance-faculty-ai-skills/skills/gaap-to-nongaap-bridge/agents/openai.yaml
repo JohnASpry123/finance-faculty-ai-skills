@@ -1,0 +1,4 @@
+interface:
+  display_name: "GAAP to Non-GAAP Bridge"
+  short_description: "Filed GAAP-to-non-GAAP bridges"
+  default_prompt: "Use $gaap-to-nongaap-bridge to build a source-linked GAAP-to-non-GAAP reconciliation."

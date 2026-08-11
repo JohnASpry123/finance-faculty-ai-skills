@@ -1,0 +1,11 @@
+{
+  "artifact_type": "gaap_to_nongaap_bridge",
+  "allowed_forms": ["10-K", "10-Q", "8-K"],
+  "require_sec_authority": true,
+  "default_tolerance": 0.01,
+  "required_identity_ids": ["gaap-to-adjusted-measure"],
+  "conditional_identity_ids": ["pretax-to-aftertax-adjustments", "adjusted-eps"],
+  "required_series_metrics": [],
+  "minimum_series_periods": 0,
+  "recommended_visualization": "gaap_to_company_defined_measure_waterfall"
+}

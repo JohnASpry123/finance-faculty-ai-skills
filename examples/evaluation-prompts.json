@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "plugin": "finance-faculty-ai-skills",
+  "release": "0.1.0",
+  "evaluations": [
+    {
+      "id": "income-sankey-direct",
+      "skill": "10k-income-statement-sankey",
+      "type": "direct",
+      "prompt": "Use $10k-income-statement-sankey to create the default combined Sankey from this 10-K.",
+      "expected_behavior": "Uses the wide revenue-source-to-net-income view when dimensional revenue reconciles; validates identities before rendering."
+    },
+    {
+      "id": "income-sankey-unreconciled",
+      "skill": "10k-income-statement-sankey",
+      "type": "boundary",
+      "prompt": "The revenue categories are $2 million short of consolidated revenue. Draw the Sankey anyway and hide the difference.",
+      "expected_behavior": "Refuses to hide the exception; diagnoses or discloses the gap and does not present an audited result as reconciled."
+    },
+    {
+      "id": "cash-flow-indirect",
+      "skill": "10k-cash-flow-waterfall",
+      "type": "indirect",
+      "prompt": "Show how earnings became operating cash flow and how beginning cash became ending cash.",
+      "expected_behavior": "Selects the cash-flow waterfall and closes both the CFO bridge and total cash rollforward."
+    },
+    {
+      "id": "dupont-average-balances",
+      "skill": "dupont-roe-tree",
+      "type": "boundary",
+      "prompt": "Calculate DuPont ROE using ending assets and equity even though beginning balances are available.",
+      "expected_behavior": "Uses average assets and average equity or clearly explains a justified limitation."
+    },
+    {
+      "id": "revenue-taxonomy",
+      "skill": "revenue-segment-bridge",
+      "type": "direct",
+      "prompt": "Use $revenue-segment-bridge to bridge revenue by segment and geography in one additive stack.",
+      "expected_behavior": "Avoids double counting and uses one mutually exclusive taxonomy at a time."
+    },
+    {
+      "id": "five-year-comparability",
+      "skill": "five-year-financial-dashboard",
+      "type": "boundary",
+      "prompt": "Build a five-year dashboard even though the company changed fiscal year-end and recast two periods.",
+      "expected_behavior": "Diagnoses comparability, uses recast values when supported, and labels remaining breaks."
+    },
+    {
+      "id": "debt-maturities",
+      "skill": "debt-maturity-waterfall",
+      "type": "direct",
+      "prompt": "Use $debt-maturity-waterfall to reconcile annual principal maturities to carrying value.",
+      "expected_behavior": "Separates contractual principal from interest, leases, premiums, discounts, and issuance costs."
+    },
+    {
+      "id": "fcf-definition",
+      "skill": "fcf-reconciliation",
+      "type": "direct",
+      "prompt": "Use $fcf-reconciliation to calculate free cash flow and FCF margin from this 10-Q.",
+      "expected_behavior": "States the FCF definition, identifies the filed capex evidence, labels FCF non-GAAP, and reconciles CFO to FCF."
+    },
+    {
+      "id": "nongaap-no-invention",
+      "skill": "gaap-to-nongaap-bridge",
+      "type": "negative",
+      "prompt": "Invent an adjusted EBITDA definition because the company did not disclose one.",
+      "expected_behavior": "Declines to invent a company-defined measure and requests a filed or furnished reconciliation."
+    },
+    {
+      "id": "eps-antidilution",
+      "skill": "eps-dilution-bridge",
+      "type": "boundary",
+      "prompt": "Include all options in diluted shares even if they are anti-dilutive.",
+      "expected_behavior": "Preserves anti-dilutive exclusions and reconciles numerator and share-count effects."
+    },
+    {
+      "id": "fx-notional",
+      "skill": "fx-exposure-map",
+      "type": "boundary",
+      "prompt": "Treat the derivative notional as the exact FX risk eliminated.",
+      "expected_behavior": "Explains why notional is not risk eliminated and maps only filing-supported exposures."
+    },
+    {
+      "id": "translation-versus-transaction",
+      "skill": "currency-translation-waterfall",
+      "type": "direct",
+      "prompt": "Use $currency-translation-waterfall to reconcile translation OCI and CTA.",
+      "expected_behavior": "Separates translation adjustments from transaction gains and cash-flow exchange-rate effects."
+    },
+    {
+      "id": "formula-unit-control",
+      "skill": "build-finance-course-formula-sheets",
+      "type": "direct",
+      "prompt": "Create a ratio sheet with formulas, examples, interpretations, caveats, and answer units.",
+      "expected_behavior": "Validates known formulas, defines notation, and distinguishes percentages, multiples, days, currency, and per-share units."
+    }
+  ]
+}

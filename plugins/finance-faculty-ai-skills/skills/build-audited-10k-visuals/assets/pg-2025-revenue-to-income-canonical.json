@@ -1,0 +1,1207 @@
+{
+  "schema_version": "1.0",
+  "artifact_id": "pg-2025-revenue-to-income-sankey",
+  "artifact_type": "revenue_to_income_sankey",
+  "title": "Procter & Gamble: Revenue Sources to Net Income (Fiscal 2025)",
+  "render": {
+    "width": 2200,
+    "height": 1100,
+    "top_margin": 150,
+    "section_labels": [
+      {
+        "label": "REVENUE SOURCES",
+        "x": 130,
+        "y": 125
+      },
+      {
+        "label": "GENERATING INCOME",
+        "x": 735,
+        "y": 125
+      }
+    ]
+  },
+  "entity": {
+    "name": "The Procter & Gamble Company",
+    "cik": "0000080424",
+    "tickers": [
+      "PG"
+    ],
+    "exchanges": [
+      "NYSE"
+    ],
+    "sic": "2840",
+    "sic_description": "Soap, Detergents, Cleang Preparations, Perfumes, Cosmetics",
+    "ticker": "PG",
+    "accession": "0000080424-25-000076",
+    "form": "10-K",
+    "filing_date": "2025-08-04",
+    "primary_document_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm"
+  },
+  "statement": {
+    "statement_type": "Combined Note 2 Segment Information and Consolidated Statements of Earnings",
+    "gaap_basis": "U.S. GAAP",
+    "period_start": "2024-07-01",
+    "period_end": "2025-06-30",
+    "currency": "USD",
+    "unit_scale": 1000000,
+    "display_suffix": "M",
+    "consolidation": "The Procter & Gamble Company and subsidiaries, including five reportable segments and Corporate",
+    "operations_scope": "Consolidated fiscal-2025 net sales through net earnings attributable to P&G",
+    "rounding_policy": "Audited facts are displayed in USD millions; the one-million segment-table difference is an explicit derived rounding source; validation tolerance is 0.5 million"
+  },
+  "taxonomy_decisions": [
+    {
+      "topic": "Revenue sources",
+      "decision": "Use reportable-segment facts f-563 through f-567 and Corporate fact f-568 from the audited segment note.",
+      "reason": "Their filed dimensions identify the five reportable segments and Corporate for the same fiscal period and unit."
+    },
+    {
+      "topic": "Consolidated revenue",
+      "decision": "Use segment-note total f-569 for the junction and separately retain audited-statement net-sales fact f-98 as a zero-difference consistency check.",
+      "reason": "Both non-dimensional facts report 84,284 for fiscal 2025; retaining both proves the note reconciles to the primary statement."
+    },
+    {
+      "topic": "Gross profit",
+      "decision": "Omit gross profit.",
+      "reason": "P&G does not report a gross-profit subtotal on the audited statement."
+    },
+    {
+      "topic": "Pretax bridge",
+      "decision": "Use a derived pretax-sources conservation junction.",
+      "reason": "It allows interest income and other nonoperating income to enter as sources and interest expense to exit as a deduction without inventing a GAAP subtotal."
+    }
+  ],
+  "presentation_exceptions": [
+    {
+      "item": "Segment-table rounding",
+      "treatment": "Show a one-million-dollar Rounding Reconciliation source.",
+      "effect": "Displayed segment and Corporate facts sum to 84,283 while the consolidated fact is 84,284."
+    },
+    {
+      "item": "Indefinite-lived intangible asset impairment charge",
+      "treatment": "Retain fact f-107 as zero-value evidence and omit a zero-width flow.",
+      "effect": "No effect on the fiscal-2025 operating-income identity."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "beauty",
+      "label": "Beauty net sales",
+      "kind": "reported",
+      "value": 14964.0,
+      "reported_value": 14964.0,
+      "concept": "us-gaap:Revenues",
+      "taxonomy": "us-gaap",
+      "context_ref": "c-145",
+      "unit_ref": "usd",
+      "period_start": "2024-07-01",
+      "period_end": "2025-06-30",
+      "dimensions": [
+        {
+          "type": "explicitMember",
+          "dimension": "srt:ConsolidationItemsAxis",
+          "member": "us-gaap:OperatingSegmentsMember"
+        },
+        {
+          "type": "explicitMember",
+          "dimension": "us-gaap:StatementBusinessSegmentsAxis",
+          "member": "pg:BeautySegmentMember"
+        }
+      ],
+      "decimals": "-6",
+      "scale": 6,
+      "accession": "0000080424-25-000076",
+      "form": "10-K",
+      "fact_id": "f-563",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-563",
+      "display_value": "14,964",
+      "notes": ""
+    },
+    {
+      "id": "grooming",
+      "label": "Grooming net sales",
+      "kind": "reported",
+      "value": 6662.0,
+      "reported_value": 6662.0,
+      "concept": "us-gaap:Revenues",
+      "taxonomy": "us-gaap",
+      "context_ref": "c-146",
+      "unit_ref": "usd",
+      "period_start": "2024-07-01",
+      "period_end": "2025-06-30",
+      "dimensions": [
+        {
+          "type": "explicitMember",
+          "dimension": "srt:ConsolidationItemsAxis",
+          "member": "us-gaap:OperatingSegmentsMember"
+        },
+        {
+          "type": "explicitMember",
+          "dimension": "us-gaap:StatementBusinessSegmentsAxis",
+          "member": "pg:GroomingSegmentMember"
+        }
+      ],
+      "decimals": "-6",
+      "scale": 6,
+      "accession": "0000080424-25-000076",
+      "form": "10-K",
+      "fact_id": "f-564",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-564",
+      "display_value": "6,662",
+      "notes": ""
+    },
+    {
+      "id": "healthcare",
+      "label": "Health Care net sales",
+      "kind": "reported",
+      "value": 11998.0,
+      "reported_value": 11998.0,
+      "concept": "us-gaap:Revenues",
+      "taxonomy": "us-gaap",
+      "context_ref": "c-147",
+      "unit_ref": "usd",
+      "period_start": "2024-07-01",
+      "period_end": "2025-06-30",
+      "dimensions": [
+        {
+          "type": "explicitMember",
+          "dimension": "srt:ConsolidationItemsAxis",
+          "member": "us-gaap:OperatingSegmentsMember"
+        },
+        {
+          "type": "explicitMember",
+          "dimension": "us-gaap:StatementBusinessSegmentsAxis",
+          "member": "pg:HealthCareSegmentMember"
+        }
+      ],
+      "decimals": "-6",
+      "scale": 6,
+      "accession": "0000080424-25-000076",
+      "form": "10-K",
+      "fact_id": "f-565",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-565",
+      "display_value": "11,998",
+      "notes": ""
+    },
+    {
+      "id": "fabric_home",
+      "label": "Fabric & Home Care net sales",
+      "kind": "reported",
+      "value": 29617.0,
+      "reported_value": 29617.0,
+      "concept": "us-gaap:Revenues",
+      "taxonomy": "us-gaap",
+      "context_ref": "c-148",
+      "unit_ref": "usd",
+      "period_start": "2024-07-01",
+      "period_end": "2025-06-30",
+      "dimensions": [
+        {
+          "type": "explicitMember",
+          "dimension": "srt:ConsolidationItemsAxis",
+          "member": "us-gaap:OperatingSegmentsMember"
+        },
+        {
+          "type": "explicitMember",
+          "dimension": "us-gaap:StatementBusinessSegmentsAxis",
+          "member": "pg:FabricHomeCareSegmentMember"
+        }
+      ],
+      "decimals": "-6",
+      "scale": 6,
+      "accession": "0000080424-25-000076",
+      "form": "10-K",
+      "fact_id": "f-566",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-566",
+      "display_value": "29,617",
+      "notes": ""
+    },
+    {
+      "id": "baby_family",
+      "label": "Baby, Feminine & Family Care net sales",
+      "kind": "reported",
+      "value": 20248.0,
+      "reported_value": 20248.0,
+      "concept": "us-gaap:Revenues",
+      "taxonomy": "us-gaap",
+      "context_ref": "c-149",
+      "unit_ref": "usd",
+      "period_start": "2024-07-01",
+      "period_end": "2025-06-30",
+      "dimensions": [
+        {
+          "type": "explicitMember",
+          "dimension": "srt:ConsolidationItemsAxis",
+          "member": "us-gaap:OperatingSegmentsMember"
+        },
+        {
+          "type": "explicitMember",
+          "dimension": "us-gaap:StatementBusinessSegmentsAxis",
+          "member": "pg:BabyFeminineFamilyCareSegmentMember"
+        }
+      ],
+      "decimals": "-6",
+      "scale": 6,
+      "accession": "0000080424-25-000076",
+      "form": "10-K",
+      "fact_id": "f-567",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-567",
+      "display_value": "20,248",
+      "notes": ""
+    },
+    {
+      "id": "corporate",
+      "label": "Corporate net sales",
+      "kind": "reported",
+      "value": 794.0,
+      "reported_value": 794.0,
+      "concept": "us-gaap:Revenues",
+      "taxonomy": "us-gaap",
+      "context_ref": "c-150",
+      "unit_ref": "usd",
+      "period_start": "2024-07-01",
+      "period_end": "2025-06-30",
+      "dimensions": [
+        {
+          "type": "explicitMember",
+          "dimension": "srt:ConsolidationItemsAxis",
+          "member": "us-gaap:CorporateNonSegmentMember"
+        }
+      ],
+      "decimals": "-6",
+      "scale": 6,
+      "accession": "0000080424-25-000076",
+      "form": "10-K",
+      "fact_id": "f-568",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-568",
+      "display_value": "794",
+      "notes": ""
+    },
+    {
+      "id": "segment_total_net_sales",
+      "label": "Consolidated net sales—segment note",
+      "kind": "reported",
+      "value": 84284.0,
+      "reported_value": 84284.0,
+      "concept": "us-gaap:Revenues",
+      "taxonomy": "us-gaap",
+      "context_ref": "c-1",
+      "unit_ref": "usd",
+      "period_start": "2024-07-01",
+      "period_end": "2025-06-30",
+      "dimensions": [],
+      "decimals": "-6",
+      "scale": 6,
+      "accession": "0000080424-25-000076",
+      "form": "10-K",
+      "fact_id": "f-569",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-569",
+      "display_value": "84,284",
+      "notes": ""
+    },
+    {
+      "id": "statement_net_sales",
+      "label": "Net sales—Consolidated Statements of Earnings",
+      "kind": "reported",
+      "value": 84284.0,
+      "reported_value": 84284.0,
+      "concept": "us-gaap:Revenues",
+      "taxonomy": "us-gaap",
+      "context_ref": "c-1",
+      "unit_ref": "usd",
+      "period_start": "2024-07-01",
+      "period_end": "2025-06-30",
+      "dimensions": [],
+      "decimals": "-6",
+      "scale": 6,
+      "accession": "0000080424-25-000076",
+      "form": "10-K",
+      "fact_id": "f-98",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-98",
+      "display_value": "84,284",
+      "notes": ""
+    },
+    {
+      "id": "cost_of_products_sold",
+      "label": "Cost of products sold",
+      "kind": "reported",
+      "value": 41164.0,
+      "reported_value": 41164.0,
+      "concept": "us-gaap:CostOfGoodsAndServicesSold",
+      "taxonomy": "us-gaap",
+      "context_ref": "c-1",
+      "unit_ref": "usd",
+      "period_start": "2024-07-01",
+      "period_end": "2025-06-30",
+      "dimensions": [],
+      "decimals": "-6",
+      "scale": 6,
+      "accession": "0000080424-25-000076",
+      "form": "10-K",
+      "fact_id": "f-101",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-101",
+      "display_value": "41,164",
+      "notes": ""
+    },
+    {
+      "id": "sga",
+      "label": "Selling, general and administrative expense",
+      "kind": "reported",
+      "value": 22669.0,
+      "reported_value": 22669.0,
+      "concept": "us-gaap:SellingGeneralAndAdministrativeExpense",
+      "taxonomy": "us-gaap",
+      "context_ref": "c-1",
+      "unit_ref": "usd",
+      "period_start": "2024-07-01",
+      "period_end": "2025-06-30",
+      "dimensions": [],
+      "decimals": "-6",
+      "scale": 6,
+      "accession": "0000080424-25-000076",
+      "form": "10-K",
+      "fact_id": "f-104",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-104",
+      "display_value": "22,669",
+      "notes": ""
+    },
+    {
+      "id": "impairment",
+      "label": "Indefinite-lived intangible asset impairment charge",
+      "kind": "reported",
+      "value": 0.0,
+      "reported_value": 0.0,
+      "concept": "us-gaap:ImpairmentOfIntangibleAssetsIndefinitelivedExcludingGoodwill",
+      "taxonomy": "us-gaap",
+      "context_ref": "c-1",
+      "unit_ref": "usd",
+      "period_start": "2024-07-01",
+      "period_end": "2025-06-30",
+      "dimensions": [],
+      "decimals": "-6",
+      "scale": 6,
+      "accession": "0000080424-25-000076",
+      "form": "10-K",
+      "fact_id": "f-107",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-107",
+      "display_value": "—",
+      "notes": "Reported as zero and omitted from the graph."
+    },
+    {
+      "id": "operating_income",
+      "label": "Operating income",
+      "kind": "reported",
+      "value": 20451.0,
+      "reported_value": 20451.0,
+      "concept": "us-gaap:OperatingIncomeLoss",
+      "taxonomy": "us-gaap",
+      "context_ref": "c-1",
+      "unit_ref": "usd",
+      "period_start": "2024-07-01",
+      "period_end": "2025-06-30",
+      "dimensions": [],
+      "decimals": "-6",
+      "scale": 6,
+      "accession": "0000080424-25-000076",
+      "form": "10-K",
+      "fact_id": "f-110",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-110",
+      "display_value": "20,451",
+      "notes": ""
+    },
+    {
+      "id": "interest_expense",
+      "label": "Interest expense",
+      "kind": "reported",
+      "value": 907.0,
+      "reported_value": 907.0,
+      "concept": "us-gaap:InterestExpenseNonoperating",
+      "taxonomy": "us-gaap",
+      "context_ref": "c-1",
+      "unit_ref": "usd",
+      "period_start": "2024-07-01",
+      "period_end": "2025-06-30",
+      "dimensions": [],
+      "decimals": "-6",
+      "scale": 6,
+      "accession": "0000080424-25-000076",
+      "form": "10-K",
+      "fact_id": "f-113",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-113",
+      "display_value": "907",
+      "notes": ""
+    },
+    {
+      "id": "interest_income",
+      "label": "Interest income",
+      "kind": "reported",
+      "value": 469.0,
+      "reported_value": 469.0,
+      "concept": "us-gaap:InvestmentIncomeInterest",
+      "taxonomy": "us-gaap",
+      "context_ref": "c-1",
+      "unit_ref": "usd",
+      "period_start": "2024-07-01",
+      "period_end": "2025-06-30",
+      "dimensions": [],
+      "decimals": "-6",
+      "scale": 6,
+      "accession": "0000080424-25-000076",
+      "form": "10-K",
+      "fact_id": "f-116",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-116",
+      "display_value": "469",
+      "notes": ""
+    },
+    {
+      "id": "other_nonoperating_income",
+      "label": "Other non-operating income, net",
+      "kind": "reported",
+      "value": 154.0,
+      "reported_value": 154.0,
+      "concept": "us-gaap:OtherNonoperatingIncomeExpense",
+      "taxonomy": "us-gaap",
+      "context_ref": "c-1",
+      "unit_ref": "usd",
+      "period_start": "2024-07-01",
+      "period_end": "2025-06-30",
+      "dimensions": [],
+      "decimals": "-6",
+      "scale": 6,
+      "accession": "0000080424-25-000076",
+      "form": "10-K",
+      "fact_id": "f-119",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-119",
+      "display_value": "154",
+      "notes": ""
+    },
+    {
+      "id": "pretax_income",
+      "label": "Earnings before income taxes",
+      "kind": "reported",
+      "value": 20167.0,
+      "reported_value": 20167.0,
+      "concept": "us-gaap:IncomeLossIncludingPortionAttributableToNoncontrollingInterest",
+      "taxonomy": "us-gaap",
+      "context_ref": "c-1",
+      "unit_ref": "usd",
+      "period_start": "2024-07-01",
+      "period_end": "2025-06-30",
+      "dimensions": [],
+      "decimals": "-6",
+      "scale": 6,
+      "accession": "0000080424-25-000076",
+      "form": "10-K",
+      "fact_id": "f-122",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-122",
+      "display_value": "20,167",
+      "notes": ""
+    },
+    {
+      "id": "income_taxes",
+      "label": "Income taxes",
+      "kind": "reported",
+      "value": 4102.0,
+      "reported_value": 4102.0,
+      "concept": "us-gaap:IncomeTaxExpenseBenefit",
+      "taxonomy": "us-gaap",
+      "context_ref": "c-1",
+      "unit_ref": "usd",
+      "period_start": "2024-07-01",
+      "period_end": "2025-06-30",
+      "dimensions": [],
+      "decimals": "-6",
+      "scale": 6,
+      "accession": "0000080424-25-000076",
+      "form": "10-K",
+      "fact_id": "f-125",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-125",
+      "display_value": "4,102",
+      "notes": ""
+    },
+    {
+      "id": "net_earnings",
+      "label": "Net earnings",
+      "kind": "reported",
+      "value": 16065.0,
+      "reported_value": 16065.0,
+      "concept": "us-gaap:ProfitLoss",
+      "taxonomy": "us-gaap",
+      "context_ref": "c-1",
+      "unit_ref": "usd",
+      "period_start": "2024-07-01",
+      "period_end": "2025-06-30",
+      "dimensions": [],
+      "decimals": "-6",
+      "scale": 6,
+      "accession": "0000080424-25-000076",
+      "form": "10-K",
+      "fact_id": "f-128",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-128",
+      "display_value": "16,065",
+      "notes": ""
+    },
+    {
+      "id": "noncontrolling_interests",
+      "label": "Net earnings attributable to noncontrolling interests",
+      "kind": "reported",
+      "value": 91.0,
+      "reported_value": 91.0,
+      "concept": "us-gaap:NetIncomeLossAttributableToNoncontrollingInterest",
+      "taxonomy": "us-gaap",
+      "context_ref": "c-1",
+      "unit_ref": "usd",
+      "period_start": "2024-07-01",
+      "period_end": "2025-06-30",
+      "dimensions": [],
+      "decimals": "-6",
+      "scale": 6,
+      "accession": "0000080424-25-000076",
+      "form": "10-K",
+      "fact_id": "f-131",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-131",
+      "display_value": "91",
+      "notes": ""
+    },
+    {
+      "id": "parent_net_earnings",
+      "label": "Net earnings attributable to Procter & Gamble",
+      "kind": "reported",
+      "value": 15974.0,
+      "reported_value": 15974.0,
+      "concept": "us-gaap:NetIncomeLoss",
+      "taxonomy": "us-gaap",
+      "context_ref": "c-1",
+      "unit_ref": "usd",
+      "period_start": "2024-07-01",
+      "period_end": "2025-06-30",
+      "dimensions": [],
+      "decimals": "-6",
+      "scale": 6,
+      "accession": "0000080424-25-000076",
+      "form": "10-K",
+      "fact_id": "f-134",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-134",
+      "display_value": "15,974",
+      "notes": ""
+    },
+    {
+      "id": "rounding_reconciliation",
+      "label": "Rounding reconciliation",
+      "kind": "derived",
+      "value": 1.0,
+      "reported_value": null,
+      "concept": null,
+      "taxonomy": null,
+      "context_ref": null,
+      "unit_ref": "USD",
+      "period_start": "2024-07-01",
+      "period_end": "2025-06-30",
+      "accession": "0000080424-25-000076",
+      "form": "10-K",
+      "fact_id": null,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-569",
+      "source_evidence_ids": [
+        "segment_total_net_sales",
+        "beauty",
+        "grooming",
+        "healthcare",
+        "fabric_home",
+        "baby_family",
+        "corporate"
+      ],
+      "calculation": {
+        "operation": "sum",
+        "terms": [
+          {
+            "evidence_id": "segment_total_net_sales"
+          },
+          {
+            "evidence_id": "beauty",
+            "multiplier": -1
+          },
+          {
+            "evidence_id": "grooming",
+            "multiplier": -1
+          },
+          {
+            "evidence_id": "healthcare",
+            "multiplier": -1
+          },
+          {
+            "evidence_id": "fabric_home",
+            "multiplier": -1
+          },
+          {
+            "evidence_id": "baby_family",
+            "multiplier": -1
+          },
+          {
+            "evidence_id": "corporate",
+            "multiplier": -1
+          }
+        ]
+      },
+      "display_value": null,
+      "notes": "84,284 - (14,964 + 6,662 + 11,998 + 29,617 + 20,248 + 794) = 1."
+    },
+    {
+      "id": "net_sales_consistency_difference",
+      "label": "Segment-note to income-statement net-sales difference",
+      "kind": "derived",
+      "value": 0.0,
+      "reported_value": null,
+      "concept": null,
+      "taxonomy": null,
+      "context_ref": null,
+      "unit_ref": "USD",
+      "period_start": "2024-07-01",
+      "period_end": "2025-06-30",
+      "accession": "0000080424-25-000076",
+      "form": "10-K",
+      "fact_id": null,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-569",
+      "source_evidence_ids": [
+        "segment_total_net_sales",
+        "statement_net_sales"
+      ],
+      "calculation": {
+        "operation": "sum",
+        "terms": [
+          {
+            "evidence_id": "segment_total_net_sales"
+          },
+          {
+            "evidence_id": "statement_net_sales",
+            "multiplier": -1
+          }
+        ]
+      },
+      "display_value": null,
+      "notes": "The audited segment-note total and primary-statement net sales both equal 84,284; expected difference is zero."
+    },
+    {
+      "id": "pretax_sources",
+      "label": "Pre-tax sources (derived)",
+      "kind": "derived",
+      "value": 21074.0,
+      "reported_value": null,
+      "concept": null,
+      "taxonomy": null,
+      "context_ref": null,
+      "unit_ref": "USD",
+      "period_start": "2024-07-01",
+      "period_end": "2025-06-30",
+      "accession": "0000080424-25-000076",
+      "form": "10-K",
+      "fact_id": null,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-110",
+      "source_evidence_ids": [
+        "operating_income",
+        "interest_income",
+        "other_nonoperating_income"
+      ],
+      "calculation": {
+        "operation": "sum",
+        "terms": [
+          {
+            "evidence_id": "operating_income"
+          },
+          {
+            "evidence_id": "interest_income"
+          },
+          {
+            "evidence_id": "other_nonoperating_income"
+          }
+        ]
+      },
+      "display_value": null,
+      "notes": "20,451 + 469 + 154 = 21,074; a conservation junction, not a GAAP subtotal."
+    }
+  ],
+  "nodes": [
+    {
+      "id": "beauty",
+      "label": "Beauty",
+      "stage": 0,
+      "order": 1,
+      "role": "source",
+      "kind": "beauty",
+      "value": 14964.0,
+      "evidence_ids": [
+        "beauty"
+      ],
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-563"
+    },
+    {
+      "id": "grooming",
+      "label": "Grooming",
+      "stage": 0,
+      "order": 2,
+      "role": "source",
+      "kind": "grooming",
+      "value": 6662.0,
+      "evidence_ids": [
+        "grooming"
+      ],
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-564"
+    },
+    {
+      "id": "healthcare",
+      "label": "Health Care",
+      "stage": 0,
+      "order": 3,
+      "role": "source",
+      "kind": "healthcare",
+      "value": 11998.0,
+      "evidence_ids": [
+        "healthcare"
+      ],
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-565"
+    },
+    {
+      "id": "fabric_home",
+      "label": "Fabric & Home Care",
+      "stage": 0,
+      "order": 4,
+      "role": "source",
+      "kind": "fabric_home",
+      "value": 29617.0,
+      "evidence_ids": [
+        "fabric_home"
+      ],
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-566"
+    },
+    {
+      "id": "baby_family",
+      "label": "Baby, Feminine & Family Care",
+      "stage": 0,
+      "order": 5,
+      "role": "source",
+      "kind": "baby_family",
+      "value": 20248.0,
+      "evidence_ids": [
+        "baby_family"
+      ],
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-567"
+    },
+    {
+      "id": "corporate",
+      "label": "Corporate",
+      "stage": 0,
+      "order": 6,
+      "role": "source",
+      "kind": "corporate",
+      "value": 794.0,
+      "evidence_ids": [
+        "corporate"
+      ],
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-568"
+    },
+    {
+      "id": "rounding_reconciliation",
+      "label": "Rounding Reconciliation",
+      "stage": 0,
+      "order": 7,
+      "role": "source",
+      "kind": "rounding",
+      "value": 1.0,
+      "evidence_ids": [
+        "rounding_reconciliation"
+      ],
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-569"
+    },
+    {
+      "id": "consolidated_net_sales",
+      "label": "Consolidated Net Sales",
+      "stage": 1,
+      "order": 1,
+      "role": "junction",
+      "kind": "revenue",
+      "evidence_ids": [
+        "segment_total_net_sales",
+        "statement_net_sales"
+      ],
+      "value": 84284.0,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-569"
+    },
+    {
+      "id": "cost_of_products_sold",
+      "label": "Cost of Products Sold",
+      "stage": 2,
+      "order": 1,
+      "role": "sink",
+      "kind": "expense",
+      "value": 41164.0,
+      "evidence_ids": [
+        "cost_of_products_sold"
+      ],
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-101"
+    },
+    {
+      "id": "sga",
+      "label": "SG&A",
+      "stage": 2,
+      "order": 2,
+      "role": "sink",
+      "kind": "expense",
+      "value": 22669.0,
+      "evidence_ids": [
+        "sga"
+      ],
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-104"
+    },
+    {
+      "id": "operating_income",
+      "label": "Operating Income",
+      "stage": 2,
+      "order": 3,
+      "role": "junction",
+      "kind": "profit",
+      "value": 20451.0,
+      "evidence_ids": [
+        "operating_income"
+      ],
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-110"
+    },
+    {
+      "id": "interest_income",
+      "label": "Interest Income",
+      "stage": 2,
+      "order": 4,
+      "role": "source",
+      "kind": "nonoperating",
+      "value": 469.0,
+      "evidence_ids": [
+        "interest_income"
+      ],
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-116"
+    },
+    {
+      "id": "other_nonoperating_income",
+      "label": "Other Non-operating Income, Net",
+      "stage": 2,
+      "order": 5,
+      "role": "source",
+      "kind": "nonoperating",
+      "value": 154.0,
+      "evidence_ids": [
+        "other_nonoperating_income"
+      ],
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-119"
+    },
+    {
+      "id": "pretax_sources",
+      "label": "Pre-tax Sources (Derived)",
+      "stage": 3,
+      "order": 1,
+      "role": "junction",
+      "kind": "derived",
+      "value": 21074.0,
+      "evidence_ids": [
+        "pretax_sources"
+      ],
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-110"
+    },
+    {
+      "id": "interest_expense",
+      "label": "Interest Expense",
+      "stage": 4,
+      "order": 1,
+      "role": "sink",
+      "kind": "expense",
+      "value": 907.0,
+      "evidence_ids": [
+        "interest_expense"
+      ],
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-113"
+    },
+    {
+      "id": "pretax_income",
+      "label": "Earnings Before Income Taxes",
+      "stage": 4,
+      "order": 2,
+      "role": "junction",
+      "kind": "profit",
+      "value": 20167.0,
+      "evidence_ids": [
+        "pretax_income"
+      ],
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-122"
+    },
+    {
+      "id": "income_taxes",
+      "label": "Income Taxes",
+      "stage": 5,
+      "order": 1,
+      "role": "sink",
+      "kind": "tax",
+      "value": 4102.0,
+      "evidence_ids": [
+        "income_taxes"
+      ],
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-125"
+    },
+    {
+      "id": "net_earnings",
+      "label": "Net Earnings",
+      "stage": 5,
+      "order": 2,
+      "role": "junction",
+      "kind": "profit",
+      "value": 16065.0,
+      "evidence_ids": [
+        "net_earnings"
+      ],
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-128"
+    },
+    {
+      "id": "noncontrolling_interests",
+      "label": "Noncontrolling Interests",
+      "stage": 6,
+      "order": 1,
+      "role": "sink",
+      "kind": "ownership",
+      "value": 91.0,
+      "evidence_ids": [
+        "noncontrolling_interests"
+      ],
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-131"
+    },
+    {
+      "id": "parent_net_earnings",
+      "label": "Net Earnings Attributable to P&G",
+      "stage": 6,
+      "order": 2,
+      "role": "sink",
+      "kind": "profit",
+      "value": 15974.0,
+      "evidence_ids": [
+        "parent_net_earnings"
+      ],
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-134"
+    }
+  ],
+  "flows": [
+    {
+      "id": "beauty-to-sales",
+      "source": "beauty",
+      "target": "consolidated_net_sales",
+      "kind": "beauty",
+      "value": 14964.0,
+      "evidence_ids": [
+        "beauty"
+      ],
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-563"
+    },
+    {
+      "id": "grooming-to-sales",
+      "source": "grooming",
+      "target": "consolidated_net_sales",
+      "kind": "grooming",
+      "value": 6662.0,
+      "evidence_ids": [
+        "grooming"
+      ],
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-564"
+    },
+    {
+      "id": "healthcare-to-sales",
+      "source": "healthcare",
+      "target": "consolidated_net_sales",
+      "kind": "healthcare",
+      "value": 11998.0,
+      "evidence_ids": [
+        "healthcare"
+      ],
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-565"
+    },
+    {
+      "id": "fabric-home-to-sales",
+      "source": "fabric_home",
+      "target": "consolidated_net_sales",
+      "kind": "fabric_home",
+      "value": 29617.0,
+      "evidence_ids": [
+        "fabric_home"
+      ],
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-566"
+    },
+    {
+      "id": "baby-family-to-sales",
+      "source": "baby_family",
+      "target": "consolidated_net_sales",
+      "kind": "baby_family",
+      "value": 20248.0,
+      "evidence_ids": [
+        "baby_family"
+      ],
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-567"
+    },
+    {
+      "id": "corporate-to-sales",
+      "source": "corporate",
+      "target": "consolidated_net_sales",
+      "kind": "corporate",
+      "value": 794.0,
+      "evidence_ids": [
+        "corporate"
+      ],
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-568"
+    },
+    {
+      "id": "rounding-to-sales",
+      "source": "rounding_reconciliation",
+      "target": "consolidated_net_sales",
+      "kind": "rounding",
+      "value": 1.0,
+      "evidence_ids": [
+        "rounding_reconciliation"
+      ],
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-569"
+    },
+    {
+      "id": "sales-to-cogs",
+      "source": "consolidated_net_sales",
+      "target": "cost_of_products_sold",
+      "kind": "expense",
+      "value": 41164.0,
+      "evidence_ids": [
+        "cost_of_products_sold"
+      ],
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-101"
+    },
+    {
+      "id": "sales-to-sga",
+      "source": "consolidated_net_sales",
+      "target": "sga",
+      "kind": "expense",
+      "value": 22669.0,
+      "evidence_ids": [
+        "sga"
+      ],
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-104"
+    },
+    {
+      "id": "sales-to-operating-income",
+      "source": "consolidated_net_sales",
+      "target": "operating_income",
+      "kind": "profit",
+      "value": 20451.0,
+      "evidence_ids": [
+        "operating_income"
+      ],
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-110"
+    },
+    {
+      "id": "operating-income-to-pretax-sources",
+      "source": "operating_income",
+      "target": "pretax_sources",
+      "kind": "profit",
+      "value": 20451.0,
+      "evidence_ids": [
+        "operating_income"
+      ],
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-110"
+    },
+    {
+      "id": "interest-income-to-pretax-sources",
+      "source": "interest_income",
+      "target": "pretax_sources",
+      "kind": "nonoperating",
+      "value": 469.0,
+      "evidence_ids": [
+        "interest_income"
+      ],
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-116"
+    },
+    {
+      "id": "other-income-to-pretax-sources",
+      "source": "other_nonoperating_income",
+      "target": "pretax_sources",
+      "kind": "nonoperating",
+      "value": 154.0,
+      "evidence_ids": [
+        "other_nonoperating_income"
+      ],
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-119"
+    },
+    {
+      "id": "pretax-sources-to-interest-expense",
+      "source": "pretax_sources",
+      "target": "interest_expense",
+      "kind": "expense",
+      "value": 907.0,
+      "evidence_ids": [
+        "interest_expense"
+      ],
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-113"
+    },
+    {
+      "id": "pretax-sources-to-pretax-income",
+      "source": "pretax_sources",
+      "target": "pretax_income",
+      "kind": "profit",
+      "value": 20167.0,
+      "evidence_ids": [
+        "pretax_income"
+      ],
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-122"
+    },
+    {
+      "id": "pretax-income-to-tax",
+      "source": "pretax_income",
+      "target": "income_taxes",
+      "kind": "tax",
+      "value": 4102.0,
+      "evidence_ids": [
+        "income_taxes"
+      ],
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-125"
+    },
+    {
+      "id": "pretax-income-to-net-earnings",
+      "source": "pretax_income",
+      "target": "net_earnings",
+      "kind": "profit",
+      "value": 16065.0,
+      "evidence_ids": [
+        "net_earnings"
+      ],
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-128"
+    },
+    {
+      "id": "net-earnings-to-nci",
+      "source": "net_earnings",
+      "target": "noncontrolling_interests",
+      "kind": "ownership",
+      "value": 91.0,
+      "evidence_ids": [
+        "noncontrolling_interests"
+      ],
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-131"
+    },
+    {
+      "id": "net-earnings-to-parent",
+      "source": "net_earnings",
+      "target": "parent_net_earnings",
+      "kind": "profit",
+      "value": 15974.0,
+      "evidence_ids": [
+        "parent_net_earnings"
+      ],
+      "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm#f-134"
+    }
+  ],
+  "reconciliation": {
+    "tolerance": 0.5
+  },
+  "build": {
+    "created_at": "2026-08-10T18:25:13.073881+00:00",
+    "mapping_file": "pg-2025-revenue-to-income-mapping.json",
+    "mapping_sha256": "1e44df8e8645aafd1c45503e39af5bca0dc5467592f0d17ebd5b436b98a615b9",
+    "facts_file": "inline_facts.json",
+    "facts_sha256": "34a6ff251409d91d7867821b8f5e566c61f5bcaad8e3b6cd5d36e2a8adb50d08",
+    "builder": "build_canonical.py"
+  }
+}

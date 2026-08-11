@@ -1,0 +1,4 @@
+interface:
+  display_name: "Audited 10-K Visuals"
+  short_description: "Audited SEC Sankeys from revenue through income"
+  default_prompt: "Use $build-audited-10k-visuals to create a reconciled wide Sankey from revenue sources through attributable net income."

@@ -1,0 +1,87 @@
+{
+  "artifact_id": "REPLACE-company-fiscal-year-income-statement-sankey",
+  "title": "REPLACE Company Income Statement (Fiscal REPLACE)",
+  "entity": {
+    "name": "REPLACE",
+    "cik": "REPLACE"
+  },
+  "statement": {
+    "statement_type": "Consolidated Statements of Earnings",
+    "gaap_basis": "U.S. GAAP",
+    "period_start": "REPLACE-YYYY-MM-DD",
+    "period_end": "REPLACE-YYYY-MM-DD",
+    "currency": "USD",
+    "unit_scale": 1000000,
+    "display_suffix": "M",
+    "consolidation": "Consolidated entity",
+    "operations_scope": "Total operations unless disclosed otherwise",
+    "rounding_policy": "Values reported in millions; tolerance 0.5 million"
+  },
+  "taxonomy_decisions": [
+    {
+      "topic": "REPLACE material tag/context decision",
+      "decision": "REPLACE",
+      "reason": "REPLACE"
+    }
+  ],
+  "presentation_exceptions": [],
+  "reported_evidence": [
+    {"id": "revenue", "label": "Revenue", "fact_id": "REPLACE", "transform": "absolute"},
+    {"id": "cost_of_revenue", "label": "Cost of revenue", "fact_id": "REPLACE", "transform": "absolute"},
+    {"id": "operating_expenses", "label": "Operating expenses", "fact_id": "REPLACE", "transform": "absolute"},
+    {"id": "operating_income", "label": "Operating income", "fact_id": "REPLACE", "transform": "absolute"},
+    {"id": "interest_expense", "label": "Interest expense", "fact_id": "REPLACE", "transform": "absolute"},
+    {"id": "interest_income", "label": "Interest income", "fact_id": "REPLACE", "transform": "absolute"},
+    {"id": "other_nonoperating_income", "label": "Other nonoperating income, net", "fact_id": "REPLACE", "transform": "absolute"},
+    {"id": "pretax_income", "label": "Income before income taxes", "fact_id": "REPLACE", "transform": "absolute"},
+    {"id": "income_tax", "label": "Income tax", "fact_id": "REPLACE", "transform": "absolute"},
+    {"id": "net_income", "label": "Net income", "fact_id": "REPLACE", "transform": "absolute"},
+    {"id": "noncontrolling_interests", "label": "Net income attributable to noncontrolling interests", "fact_id": "REPLACE", "transform": "absolute"},
+    {"id": "parent_net_income", "label": "Net income attributable to parent", "fact_id": "REPLACE", "transform": "absolute"}
+  ],
+  "derived_evidence": [
+    {
+      "id": "pretax_sources",
+      "label": "Pre-tax sources (derived)",
+      "calculation": {
+        "operation": "sum",
+        "terms": [
+          {"evidence_id": "operating_income"},
+          {"evidence_id": "interest_income"},
+          {"evidence_id": "other_nonoperating_income"}
+        ]
+      },
+      "notes": "Derived conservation pool; not a reported GAAP subtotal."
+    }
+  ],
+  "nodes": [
+    {"id": "revenue", "label": "Revenue", "stage": 0, "order": 1, "role": "source", "kind": "revenue", "value_ref": {"evidence_id": "revenue"}},
+    {"id": "cost_of_revenue", "label": "Cost of revenue", "stage": 1, "order": 1, "role": "sink", "kind": "expense", "value_ref": {"evidence_id": "cost_of_revenue"}},
+    {"id": "operating_expenses", "label": "Operating expenses", "stage": 1, "order": 2, "role": "sink", "kind": "expense", "value_ref": {"evidence_id": "operating_expenses"}},
+    {"id": "operating_income", "label": "Operating income", "stage": 1, "order": 3, "role": "junction", "kind": "profit", "value_ref": {"evidence_id": "operating_income"}},
+    {"id": "interest_income", "label": "Interest income", "stage": 1, "order": 4, "role": "source", "kind": "nonoperating", "value_ref": {"evidence_id": "interest_income"}},
+    {"id": "other_nonoperating_income", "label": "Other nonoperating income, net", "stage": 1, "order": 5, "role": "source", "kind": "nonoperating", "value_ref": {"evidence_id": "other_nonoperating_income"}},
+    {"id": "pretax_sources", "label": "Pre-tax sources (derived)", "stage": 2, "order": 1, "role": "junction", "kind": "derived", "value_ref": {"evidence_id": "pretax_sources"}},
+    {"id": "interest_expense", "label": "Interest expense", "stage": 3, "order": 1, "role": "sink", "kind": "expense", "value_ref": {"evidence_id": "interest_expense"}},
+    {"id": "pretax_income", "label": "Income before income taxes", "stage": 3, "order": 2, "role": "junction", "kind": "profit", "value_ref": {"evidence_id": "pretax_income"}},
+    {"id": "income_tax", "label": "Income tax", "stage": 4, "order": 1, "role": "sink", "kind": "tax", "value_ref": {"evidence_id": "income_tax"}},
+    {"id": "net_income", "label": "Net income", "stage": 4, "order": 2, "role": "junction", "kind": "profit", "value_ref": {"evidence_id": "net_income"}},
+    {"id": "noncontrolling_interests", "label": "Noncontrolling interests", "stage": 5, "order": 1, "role": "sink", "kind": "ownership", "value_ref": {"evidence_id": "noncontrolling_interests"}},
+    {"id": "parent_net_income", "label": "Net income attributable to parent", "stage": 5, "order": 2, "role": "sink", "kind": "profit", "value_ref": {"evidence_id": "parent_net_income"}}
+  ],
+  "flows": [
+    {"id": "revenue-to-cost", "source": "revenue", "target": "cost_of_revenue", "kind": "expense", "value_ref": {"evidence_id": "cost_of_revenue"}},
+    {"id": "revenue-to-opex", "source": "revenue", "target": "operating_expenses", "kind": "expense", "value_ref": {"evidence_id": "operating_expenses"}},
+    {"id": "revenue-to-operating-income", "source": "revenue", "target": "operating_income", "kind": "profit", "value_ref": {"evidence_id": "operating_income"}},
+    {"id": "operating-income-to-pretax-sources", "source": "operating_income", "target": "pretax_sources", "kind": "profit", "value_ref": {"evidence_id": "operating_income"}},
+    {"id": "interest-income-to-pretax-sources", "source": "interest_income", "target": "pretax_sources", "kind": "nonoperating", "value_ref": {"evidence_id": "interest_income"}},
+    {"id": "other-income-to-pretax-sources", "source": "other_nonoperating_income", "target": "pretax_sources", "kind": "nonoperating", "value_ref": {"evidence_id": "other_nonoperating_income"}},
+    {"id": "pretax-sources-to-interest-expense", "source": "pretax_sources", "target": "interest_expense", "kind": "expense", "value_ref": {"evidence_id": "interest_expense"}},
+    {"id": "pretax-sources-to-pretax-income", "source": "pretax_sources", "target": "pretax_income", "kind": "profit", "value_ref": {"evidence_id": "pretax_income"}},
+    {"id": "pretax-income-to-tax", "source": "pretax_income", "target": "income_tax", "kind": "tax", "value_ref": {"evidence_id": "income_tax"}},
+    {"id": "pretax-income-to-net-income", "source": "pretax_income", "target": "net_income", "kind": "profit", "value_ref": {"evidence_id": "net_income"}},
+    {"id": "net-income-to-nci", "source": "net_income", "target": "noncontrolling_interests", "kind": "ownership", "value_ref": {"evidence_id": "noncontrolling_interests"}},
+    {"id": "net-income-to-parent", "source": "net_income", "target": "parent_net_income", "kind": "profit", "value_ref": {"evidence_id": "parent_net_income"}}
+  ],
+  "reconciliation": {"tolerance": 0.5}
+}

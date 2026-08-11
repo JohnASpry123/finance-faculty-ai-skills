@@ -1,0 +1,13 @@
+{
+  "artifact_type": "currency_translation_waterfall",
+  "allowed_forms": ["10-K", "10-Q"],
+  "require_sec_authority": true,
+  "default_tolerance": 0.5,
+  "required_identity_ids": [
+    "translation-oci-after-tax",
+    "cta-rollforward"
+  ],
+  "required_series_metrics": [],
+  "minimum_series_periods": 0,
+  "recommended_visualization": "beginning_to_ending_cta_waterfall"
+}

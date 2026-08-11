@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "debt_maturity_waterfall",
+  "metadata": {
+    "entity_name": "",
+    "cik": "",
+    "accession_number": "",
+    "filing_url": "",
+    "form_type": "10-K",
+    "filing_date": "",
+    "period_start": "",
+    "period_end": "",
+    "currency": "USD",
+    "unit_scale": 1000000,
+    "consolidation_scope": "",
+    "operations_scope": ""
+  },
+  "evidence": [],
+  "identities": [],
+  "series": [],
+  "exceptions": []
+}

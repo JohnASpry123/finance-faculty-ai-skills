@@ -1,0 +1,16 @@
+changelog:
+  categories:
+    - title: New skills and capabilities
+      labels:
+        - enhancement
+        - new-skill
+    - title: Accounting and validation fixes
+      labels:
+        - bug
+        - accounting-control
+    - title: Documentation and teaching examples
+      labels:
+        - documentation
+    - title: Other changes
+      labels:
+        - "*"

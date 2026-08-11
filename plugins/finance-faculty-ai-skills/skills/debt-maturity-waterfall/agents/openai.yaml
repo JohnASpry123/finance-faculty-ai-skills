@@ -1,0 +1,4 @@
+interface:
+  display_name: "Debt Maturity Waterfall"
+  short_description: "Audited debt-maturity waterfalls"
+  default_prompt: "Use $debt-maturity-waterfall to reconcile contractual maturities to reported debt."

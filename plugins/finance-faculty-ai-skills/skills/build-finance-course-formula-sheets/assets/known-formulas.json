@@ -1,0 +1,171 @@
+{
+  "registry_version": "1.0",
+  "note": "Canonical introductory corporate-finance and ratio structures. Course-specific variants require a new ID and verification note.",
+  "formulas": {
+    "sales-revenue": {
+      "expression": {"op": "multiply", "args": [{"var": "units_sold"}, {"var": "selling_price_per_unit"}]},
+      "result_unit": "currency",
+      "display_multiplier": 1
+    },
+    "gross-profit": {
+      "expression": {"op": "subtract", "args": [{"var": "sales"}, {"var": "cost_of_goods_sold"}]},
+      "result_unit": "currency",
+      "display_multiplier": 1
+    },
+    "net-income": {
+      "expression": {"op": "subtract", "args": [{"var": "revenues"}, {"var": "expenses"}]},
+      "result_unit": "currency",
+      "display_multiplier": 1
+    },
+    "ebitda": {
+      "expression": {"op": "add", "args": [{"var": "ebit"}, {"var": "depreciation"}, {"var": "amortization"}]},
+      "result_unit": "currency",
+      "display_multiplier": 1
+    },
+    "nopat": {
+      "expression": {"op": "multiply", "args": [{"var": "ebit"}, {"op": "subtract", "args": [{"constant": 1}, {"var": "tax_rate"}]}]},
+      "result_unit": "currency",
+      "display_multiplier": 1
+    },
+    "change-in-retained-earnings": {
+      "expression": {"op": "subtract", "args": [{"var": "net_income"}, {"var": "dividends"}]},
+      "result_unit": "currency",
+      "display_multiplier": 1
+    },
+    "ending-retained-earnings": {
+      "expression": {"op": "subtract", "args": [{"op": "add", "args": [{"var": "beginning_retained_earnings"}, {"var": "net_income"}]}, {"var": "dividends"}]},
+      "result_unit": "currency",
+      "display_multiplier": 1
+    },
+    "net-working-capital": {
+      "expression": {"op": "subtract", "args": [{"var": "current_assets"}, {"var": "current_liabilities"}]},
+      "result_unit": "currency",
+      "display_multiplier": 1
+    },
+    "net-operating-working-capital": {
+      "expression": {"op": "subtract", "args": [{"op": "subtract", "args": [{"var": "current_assets"}, {"var": "excess_cash"}]}, {"op": "subtract", "args": [{"var": "current_liabilities"}, {"var": "notes_payable"}]}]},
+      "result_unit": "currency",
+      "display_multiplier": 1
+    },
+    "change-in-nowc": {
+      "expression": {"op": "subtract", "args": [{"var": "current_nowc"}, {"var": "prior_nowc"}]},
+      "result_unit": "currency",
+      "display_multiplier": 1
+    },
+    "free-cash-flow": {
+      "expression": {"op": "subtract", "args": [{"op": "subtract", "args": [{"op": "add", "args": [{"var": "nopat"}, {"var": "depreciation_and_amortization"}]}, {"var": "capital_expenditures"}]}, {"var": "change_in_nowc"}]},
+      "result_unit": "currency",
+      "display_multiplier": 1
+    },
+    "gross-margin-percentage": {
+      "expression": {"op": "divide", "args": [{"var": "gross_profit"}, {"var": "sales"}]},
+      "result_unit": "percentage",
+      "display_multiplier": 100
+    },
+    "sga-percentage": {
+      "expression": {"op": "divide", "args": [{"var": "sga_expense"}, {"var": "sales"}]},
+      "result_unit": "percentage",
+      "display_multiplier": 100
+    },
+    "sales-growth": {
+      "expression": {"op": "divide", "args": [{"op": "subtract", "args": [{"var": "current_sales"}, {"var": "prior_sales"}]}, {"var": "prior_sales"}]},
+      "result_unit": "percentage",
+      "display_multiplier": 100
+    },
+    "ebit-growth": {
+      "expression": {"op": "divide", "args": [{"op": "subtract", "args": [{"var": "current_ebit"}, {"var": "prior_ebit"}]}, {"var": "prior_ebit"}]},
+      "result_unit": "percentage",
+      "display_multiplier": 100
+    },
+    "profit-growth": {
+      "expression": {"op": "divide", "args": [{"op": "subtract", "args": [{"var": "current_net_income"}, {"var": "prior_net_income"}]}, {"var": "prior_net_income"}]},
+      "result_unit": "percentage",
+      "display_multiplier": 100
+    },
+    "current-ratio": {
+      "expression": {"op": "divide", "args": [{"var": "current_assets"}, {"var": "current_liabilities"}]},
+      "result_unit": "times",
+      "display_multiplier": 1
+    },
+    "quick-ratio": {
+      "expression": {"op": "divide", "args": [{"op": "subtract", "args": [{"var": "current_assets"}, {"var": "inventory"}]}, {"var": "current_liabilities"}]},
+      "result_unit": "times",
+      "display_multiplier": 1
+    },
+    "days-sales-outstanding": {
+      "expression": {"op": "divide", "args": [{"var": "accounts_receivable"}, {"op": "divide", "args": [{"var": "annual_sales"}, {"var": "days_in_year"}]}]},
+      "result_unit": "days",
+      "display_multiplier": 1
+    },
+    "inventory-turnover": {
+      "expression": {"op": "divide", "args": [{"var": "cost_of_goods_sold"}, {"var": "inventory"}]},
+      "result_unit": "times",
+      "display_multiplier": 1
+    },
+    "total-asset-turnover": {
+      "expression": {"op": "divide", "args": [{"var": "sales"}, {"var": "total_assets"}]},
+      "result_unit": "times",
+      "display_multiplier": 1
+    },
+    "debt-to-equity": {
+      "expression": {"op": "divide", "args": [{"var": "debt"}, {"var": "shareholders_equity"}]},
+      "result_unit": "times",
+      "display_multiplier": 1
+    },
+    "debt-percentage": {
+      "expression": {"op": "divide", "args": [{"var": "debt"}, {"var": "total_assets"}]},
+      "result_unit": "percentage",
+      "display_multiplier": 100
+    },
+    "times-interest-earned": {
+      "expression": {"op": "divide", "args": [{"var": "ebit"}, {"var": "interest_expense"}]},
+      "result_unit": "times",
+      "display_multiplier": 1
+    },
+    "profit-margin": {
+      "expression": {"op": "divide", "args": [{"var": "net_income"}, {"var": "sales"}]},
+      "result_unit": "percentage",
+      "display_multiplier": 100
+    },
+    "return-on-assets": {
+      "expression": {"op": "divide", "args": [{"var": "net_income"}, {"var": "total_assets"}]},
+      "result_unit": "percentage",
+      "display_multiplier": 100
+    },
+    "return-on-equity": {
+      "expression": {"op": "divide", "args": [{"var": "net_income"}, {"var": "shareholders_equity"}]},
+      "result_unit": "percentage",
+      "display_multiplier": 100
+    },
+    "earnings-per-share": {
+      "expression": {"op": "divide", "args": [{"var": "income_available_to_common"}, {"var": "weighted_average_common_shares"}]},
+      "result_unit": "currency_per_share",
+      "display_multiplier": 1
+    },
+    "price-earnings-ratio": {
+      "expression": {"op": "divide", "args": [{"var": "market_price_per_share"}, {"var": "earnings_per_share"}]},
+      "result_unit": "times",
+      "display_multiplier": 1
+    },
+    "return-on-invested-capital": {
+      "expression": {"op": "divide", "args": [{"var": "nopat"}, {"var": "invested_capital"}]},
+      "result_unit": "percentage",
+      "display_multiplier": 100
+    },
+    "equity-multiplier": {
+      "expression": {"op": "divide", "args": [{"var": "total_assets"}, {"var": "shareholders_equity"}]},
+      "result_unit": "times",
+      "display_multiplier": 1
+    },
+    "dupont-roa": {
+      "expression": {"op": "multiply", "args": [{"var": "profit_margin"}, {"var": "total_asset_turnover"}]},
+      "result_unit": "percentage",
+      "display_multiplier": 100
+    },
+    "dupont-roe": {
+      "expression": {"op": "multiply", "args": [{"var": "profit_margin"}, {"var": "total_asset_turnover"}, {"var": "equity_multiplier"}]},
+      "result_unit": "percentage",
+      "display_multiplier": 100
+    }
+  }
+}

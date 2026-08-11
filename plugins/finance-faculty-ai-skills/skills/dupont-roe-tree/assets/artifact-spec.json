@@ -1,0 +1,18 @@
+{
+  "artifact_type": "dupont_roe_tree",
+  "allowed_forms": ["10-K"],
+  "require_sec_authority": true,
+  "default_tolerance": 0.0001,
+  "required_identity_ids": [
+    "average-assets",
+    "average-equity",
+    "net-margin",
+    "asset-turnover",
+    "equity-multiplier",
+    "dupont-roe",
+    "direct-roe"
+  ],
+  "required_series_metrics": [],
+  "minimum_series_periods": 0,
+  "recommended_visualization": "three_factor_dupont_tree"
+}

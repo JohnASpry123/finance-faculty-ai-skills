@@ -1,0 +1,4 @@
+interface:
+  display_name: "Revenue Segment Bridge"
+  short_description: "Audited segment revenue bridges"
+  default_prompt: "Use $revenue-segment-bridge to reconcile segment revenue to consolidated revenue."

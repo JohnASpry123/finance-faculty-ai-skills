@@ -1,0 +1,4 @@
+interface:
+  display_name: "DuPont ROE Tree"
+  short_description: "Audited three-step DuPont ROE trees"
+  default_prompt: "Use $dupont-roe-tree to create a reconciled three-step DuPont ROE analysis."

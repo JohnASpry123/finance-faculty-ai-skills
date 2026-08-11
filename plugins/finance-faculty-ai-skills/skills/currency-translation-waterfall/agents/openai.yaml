@@ -1,0 +1,4 @@
+interface:
+  display_name: "Currency Translation Waterfall"
+  short_description: "Audited currency-translation waterfalls"
+  default_prompt: "Use $currency-translation-waterfall to reconcile beginning and ending currency translation adjustment."

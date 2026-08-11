@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.0",
+  "course": {
+    "title": "Finance 310 Chapters 3-4",
+    "topics": ["Financial statement analysis", "Financial ratios", "Free cash flow", "DuPont analysis"],
+    "audience": "Undergraduate introductory corporate finance students",
+    "notation_convention": "Introductory course formulas; ending balances unless the problem supplies averages; 365-day year unless specified"
+  },
+  "source_documents": [
+    {
+      "document": "Finance 310 Chapters 3-4 pasted course organizer",
+      "locator": "Attached pasted-text.txt",
+      "note": "Fraction directions independently corrected after text extraction."
+    }
+  ],
+  "organizing_questions": [
+    "Can the company pay its current bills?",
+    "Is the company using its assets efficiently?",
+    "How much cash is available after operating investment?",
+    "Why did return on equity change?"
+  ],
+  "formulas": [
+    {
+      "id": "current-ratio",
+      "name": "Current ratio",
+      "category": "Liquidity",
+      "equation_text": "Current ratio = Current assets / Current liabilities",
+      "expression": {"op": "divide", "args": [{"var": "current_assets"}, {"var": "current_liabilities"}]},
+      "variables": [
+        {"id": "current_assets", "label": "Current assets", "unit": "currency", "basis": "Balance-sheet amount at the measurement date"},
+        {"id": "current_liabilities", "label": "Current liabilities", "unit": "currency", "basis": "Balance-sheet amount at the same measurement date"}
+      ],
+      "result_unit": "times",
+      "display_multiplier": 1,
+      "answer_label": "times",
+      "plain_meaning": "Dollars of current assets reported for each dollar of current liabilities.",
+      "interpretation": "A higher value usually indicates a larger short-term cushion, but may also reflect idle or slow-moving current assets.",
+      "common_mistake": "Reversing current assets and current liabilities after a stacked fraction is extracted as text.",
+      "caveats": ["The ratio does not measure the quality or timing of the current assets."],
+      "source": {"document": "Finance 310 Chapters 3-4 pasted course organizer", "locator": "Section 3A, Current ratio"},
+      "tests": [{"inputs": {"current_assets": 250, "current_liabilities": 100}, "expected": 2.5, "tolerance": 0.000001}]
+    },
+    {
+      "id": "days-sales-outstanding",
+      "name": "Days sales outstanding",
+      "category": "Asset management",
+      "equation_text": "DSO = Accounts receivable / (Annual sales / Days in year)",
+      "expression": {"op": "divide", "args": [{"var": "accounts_receivable"}, {"op": "divide", "args": [{"var": "annual_sales"}, {"var": "days_in_year"}]}]},
+      "variables": [
+        {"id": "accounts_receivable", "label": "Accounts receivable", "unit": "currency", "basis": "Ending balance under the course convention"},
+        {"id": "annual_sales", "label": "Annual sales", "unit": "currency per year", "basis": "Matched annual sales period"},
+        {"id": "days_in_year", "label": "Days in year", "unit": "days", "basis": "365 unless the problem specifies another day count"}
+      ],
+      "result_unit": "days",
+      "display_multiplier": 1,
+      "answer_label": "days",
+      "plain_meaning": "Approximate number of days customer receivables remain unpaid.",
+      "interpretation": "Lower DSO usually means faster collection, but an unusually low value may result from restrictive credit terms.",
+      "common_mistake": "Dividing average daily sales by receivables instead of receivables by average daily sales.",
+      "caveats": ["Compare with customer credit terms and use average receivables when the course requires it."],
+      "source": {"document": "Finance 310 Chapters 3-4 pasted course organizer", "locator": "Section 3B, Days sales outstanding"},
+      "tests": [{"inputs": {"accounts_receivable": 380, "annual_sales": 3650, "days_in_year": 365}, "expected": 38, "tolerance": 0.000001}]
+    },
+    {
+      "id": "inventory-turnover",
+      "name": "Inventory turnover",
+      "category": "Asset management",
+      "equation_text": "Inventory turnover = Cost of goods sold / Inventory",
+      "expression": {"op": "divide", "args": [{"var": "cost_of_goods_sold"}, {"var": "inventory"}]},
+      "variables": [
+        {"id": "cost_of_goods_sold", "label": "Cost of goods sold", "unit": "currency per year", "basis": "Matched annual expense period"},
+        {"id": "inventory", "label": "Inventory", "unit": "currency", "basis": "Ending balance under the course convention"}
+      ],
+      "result_unit": "times",
+      "display_multiplier": 1,
+      "answer_label": "times",
+      "plain_meaning": "Approximate number of times inventory is sold or used during the year.",
+      "interpretation": "Higher turnover often means inventory moves faster, but an extreme value may indicate stockouts.",
+      "common_mistake": "Using sales in the numerator instead of cost of goods sold.",
+      "caveats": ["Use average inventory when required and compare companies with similar inventory accounting and business models."],
+      "source": {"document": "Finance 310 Chapters 3-4 pasted course organizer", "locator": "Section 3B, Inventory turnover"},
+      "tests": [{"inputs": {"cost_of_goods_sold": 900, "inventory": 90}, "expected": 10, "tolerance": 0.000001}]
+    },
+    {
+      "id": "free-cash-flow",
+      "name": "Free cash flow",
+      "category": "Operating cash flow and investment",
+      "equation_text": "FCF = NOPAT + Depreciation and amortization - Capital expenditures - Change in NOWC",
+      "expression": {"op": "subtract", "args": [{"op": "subtract", "args": [{"op": "add", "args": [{"var": "nopat"}, {"var": "depreciation_and_amortization"}]}, {"var": "capital_expenditures"}]}, {"var": "change_in_nowc"}]},
+      "variables": [
+        {"id": "nopat", "label": "Net operating profit after tax", "unit": "currency", "basis": "Matched operating period"},
+        {"id": "depreciation_and_amortization", "label": "Depreciation and amortization", "unit": "currency", "basis": "Noncash charges for the matched period"},
+        {"id": "capital_expenditures", "label": "Capital expenditures", "unit": "currency", "basis": "Positive cash investment magnitude for the matched period"},
+        {"id": "change_in_nowc", "label": "Change in net operating working capital", "unit": "currency", "basis": "Current NOWC minus prior NOWC"}
+      ],
+      "result_unit": "currency",
+      "display_multiplier": 1,
+      "answer_label": "dollars",
+      "plain_meaning": "Cash generated by operations after required long-term and working-capital investment.",
+      "interpretation": "Positive FCF can fund investors or growth, but one period can be distorted by unusually low investment or working-capital timing.",
+      "common_mistake": "Adding a positive increase in NOWC even though it uses cash.",
+      "caveats": ["This course definition differs from the common cash-flow-statement measure CFO minus capital expenditures."],
+      "source": {"document": "Finance 310 Chapters 3-4 pasted course organizer", "locator": "Section 1, Free cash flow"},
+      "tests": [{"inputs": {"nopat": 150, "depreciation_and_amortization": 30, "capital_expenditures": 50, "change_in_nowc": 20}, "expected": 110, "tolerance": 0.000001}]
+    },
+    {
+      "id": "dupont-roe",
+      "name": "Three-factor DuPont return on equity",
+      "category": "Profitability and leverage",
+      "equation_text": "ROE = Profit margin x Total asset turnover x Equity multiplier",
+      "expression": {"op": "multiply", "args": [{"var": "profit_margin"}, {"var": "total_asset_turnover"}, {"var": "equity_multiplier"}]},
+      "variables": [
+        {"id": "profit_margin", "label": "Profit margin", "unit": "decimal", "basis": "Net income divided by sales for the period"},
+        {"id": "total_asset_turnover", "label": "Total asset turnover", "unit": "times", "basis": "Sales divided by total assets under the course convention"},
+        {"id": "equity_multiplier", "label": "Equity multiplier", "unit": "times", "basis": "Total assets divided by shareholders' equity on a matched basis"}
+      ],
+      "result_unit": "percentage",
+      "display_multiplier": 100,
+      "answer_label": "percentage",
+      "plain_meaning": "Separates shareholder return into sales profitability, asset efficiency, and financial leverage.",
+      "interpretation": "ROE can rise through a better margin, faster asset use, or more leverage; the economic implications differ.",
+      "common_mistake": "Treating a higher ROE as purely operational without checking the equity multiplier.",
+      "caveats": ["Negative or very small equity can make ROE and the multiplier misleading."],
+      "source": {"document": "Finance 310 Chapters 3-4 pasted course organizer", "locator": "Section 5, Full DuPont equation"},
+      "tests": [{"inputs": {"profit_margin": 0.08, "total_asset_turnover": 3, "equity_multiplier": 1.5}, "expected": 0.36, "tolerance": 0.000001}]
+    }
+  ]
+}

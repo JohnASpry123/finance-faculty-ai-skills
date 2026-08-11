@@ -1,0 +1,49 @@
+name: Accounting or workflow defect
+description: Report a reproducible skill, reconciliation, provenance, or rendering problem.
+title: "[Defect]: "
+labels:
+  - bug
+body:
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Skill
+      options:
+        - build-audited-10k-visuals
+        - 10k-income-statement-sankey
+        - 10k-cash-flow-waterfall
+        - dupont-roe-tree
+        - revenue-segment-bridge
+        - five-year-financial-dashboard
+        - debt-maturity-waterfall
+        - fcf-reconciliation
+        - gaap-to-nongaap-bridge
+        - eps-dilution-bridge
+        - fx-exposure-map
+        - currency-translation-waterfall
+        - build-finance-course-formula-sheets
+    validations:
+      required: true
+  - type: input
+    id: filing
+    attributes:
+      label: Public filing or evidence URL
+      description: Do not provide confidential or student information.
+  - type: textarea
+    id: prompt
+    attributes:
+      label: Reproduction prompt
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected accounting or workflow behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior and reconciliation output
+    validations:
+      required: true

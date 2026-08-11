@@ -1,0 +1,14 @@
+{
+  "artifact_type": "10k_cash_flow_waterfall",
+  "allowed_forms": ["10-K", "10-Q"],
+  "require_sec_authority": true,
+  "default_tolerance": 0.5,
+  "required_identity_ids": [
+    "indirect-operating-cash-flow",
+    "net-change-in-cash",
+    "cash-rollforward"
+  ],
+  "required_series_metrics": [],
+  "minimum_series_periods": 0,
+  "recommended_visualization": "linked_cfo_and_total_cash_waterfalls"
+}

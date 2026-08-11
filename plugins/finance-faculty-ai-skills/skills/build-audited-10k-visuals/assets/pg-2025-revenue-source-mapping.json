@@ -1,0 +1,101 @@
+{
+  "artifact_id": "pg-2025-revenue-source-sankey",
+  "artifact_type": "revenue_source_sankey",
+  "title": "Procter & Gamble Revenue Sources by Reportable Segment (Fiscal 2025)",
+  "entity": {
+    "name": "The Procter & Gamble Company",
+    "cik": "0000080424",
+    "ticker": "PG",
+    "accession": "0000080424-25-000076",
+    "form": "10-K"
+  },
+  "statement": {
+    "statement_type": "Note 2—Segment Information: Net Sales by Reportable Segment",
+    "gaap_basis": "U.S. GAAP",
+    "period_start": "2024-07-01",
+    "period_end": "2025-06-30",
+    "currency": "USD",
+    "unit_scale": 1000000,
+    "display_suffix": "M",
+    "consolidation": "Five reportable segments plus Corporate reconciled to The Procter & Gamble Company and subsidiaries",
+    "operations_scope": "Consolidated net sales disaggregated by reportable segment and Corporate",
+    "rounding_policy": "Facts are displayed in USD millions; the one-million displayed-component difference is an explicit derived rounding reconciliation; validation tolerance is 0.5 million"
+  },
+  "taxonomy_decisions": [
+    {
+      "topic": "Revenue measure",
+      "decision": "Use us-gaap:Revenues for all source components and consolidated net sales.",
+      "reason": "These are the exact filing-scoped inline-XBRL facts in the audited segment-information table for fiscal 2025."
+    },
+    {
+      "topic": "Segment dimensions",
+      "decision": "Use facts f-563 through f-567 with srt:OperatingSegmentsMember and the applicable us-gaap:StatementBusinessSegmentsAxis member.",
+      "reason": "The dimensions identify P&G's five reportable segments and prevent confusion with MD&A or geographic facts."
+    },
+    {
+      "topic": "Corporate reconciliation",
+      "decision": "Use fact f-568 with us-gaap:CorporateNonSegmentMember as a separately disclosed source.",
+      "reason": "Corporate revenue is presented separately in the audited segment table and is required to reconcile segment amounts to consolidated net sales."
+    },
+    {
+      "topic": "Consolidated total",
+      "decision": "Use non-dimensional fact f-569, context c-1, as the sole sink.",
+      "reason": "It is the table's reported consolidated fiscal-2025 net-sales total."
+    }
+  ],
+  "presentation_exceptions": [
+    {
+      "item": "Displayed-value rounding",
+      "treatment": "Show a separately labeled one-million-dollar derived rounding reconciliation source.",
+      "effect": "The five segments plus Corporate display as 84,283 while consolidated net sales display as 84,284; the explicit source preserves an exact graph identity without inventing operating revenue."
+    }
+  ],
+  "reported_evidence": [
+    {"id": "beauty", "label": "Beauty net sales", "fact_id": "f-563", "transform": "absolute"},
+    {"id": "grooming", "label": "Grooming net sales", "fact_id": "f-564", "transform": "absolute"},
+    {"id": "healthcare", "label": "Health Care net sales", "fact_id": "f-565", "transform": "absolute"},
+    {"id": "fabric_home", "label": "Fabric & Home Care net sales", "fact_id": "f-566", "transform": "absolute"},
+    {"id": "baby_family", "label": "Baby, Feminine & Family Care net sales", "fact_id": "f-567", "transform": "absolute"},
+    {"id": "corporate", "label": "Corporate net sales", "fact_id": "f-568", "transform": "absolute"},
+    {"id": "consolidated_net_sales", "label": "Consolidated net sales", "fact_id": "f-569", "transform": "absolute"}
+  ],
+  "derived_evidence": [
+    {
+      "id": "rounding_reconciliation",
+      "label": "Rounding reconciliation",
+      "calculation": {
+        "operation": "sum",
+        "terms": [
+          {"evidence_id": "consolidated_net_sales"},
+          {"evidence_id": "beauty", "multiplier": -1},
+          {"evidence_id": "grooming", "multiplier": -1},
+          {"evidence_id": "healthcare", "multiplier": -1},
+          {"evidence_id": "fabric_home", "multiplier": -1},
+          {"evidence_id": "baby_family", "multiplier": -1},
+          {"evidence_id": "corporate", "multiplier": -1}
+        ]
+      },
+      "notes": "84,284 - (14,964 + 6,662 + 11,998 + 29,617 + 20,248 + 794) = 1; derived only from displayed audited facts."
+    }
+  ],
+  "nodes": [
+    {"id": "beauty", "label": "Beauty", "stage": 0, "order": 1, "role": "source", "kind": "beauty", "value_ref": {"evidence_id": "beauty"}},
+    {"id": "grooming", "label": "Grooming", "stage": 0, "order": 2, "role": "source", "kind": "grooming", "value_ref": {"evidence_id": "grooming"}},
+    {"id": "healthcare", "label": "Health Care", "stage": 0, "order": 3, "role": "source", "kind": "healthcare", "value_ref": {"evidence_id": "healthcare"}},
+    {"id": "fabric_home", "label": "Fabric & Home Care", "stage": 0, "order": 4, "role": "source", "kind": "fabric_home", "value_ref": {"evidence_id": "fabric_home"}},
+    {"id": "baby_family", "label": "Baby, Feminine & Family Care", "stage": 0, "order": 5, "role": "source", "kind": "baby_family", "value_ref": {"evidence_id": "baby_family"}},
+    {"id": "corporate", "label": "Corporate", "stage": 0, "order": 6, "role": "source", "kind": "corporate", "value_ref": {"evidence_id": "corporate"}},
+    {"id": "rounding_reconciliation", "label": "Rounding Reconciliation", "stage": 0, "order": 7, "role": "source", "kind": "rounding", "value_ref": {"evidence_id": "rounding_reconciliation"}},
+    {"id": "consolidated_net_sales", "label": "Consolidated Net Sales", "stage": 1, "order": 1, "role": "sink", "kind": "revenue", "value_ref": {"evidence_id": "consolidated_net_sales"}}
+  ],
+  "flows": [
+    {"id": "beauty-to-total", "source": "beauty", "target": "consolidated_net_sales", "kind": "beauty", "value_ref": {"evidence_id": "beauty"}},
+    {"id": "grooming-to-total", "source": "grooming", "target": "consolidated_net_sales", "kind": "grooming", "value_ref": {"evidence_id": "grooming"}},
+    {"id": "healthcare-to-total", "source": "healthcare", "target": "consolidated_net_sales", "kind": "healthcare", "value_ref": {"evidence_id": "healthcare"}},
+    {"id": "fabric-home-to-total", "source": "fabric_home", "target": "consolidated_net_sales", "kind": "fabric_home", "value_ref": {"evidence_id": "fabric_home"}},
+    {"id": "baby-family-to-total", "source": "baby_family", "target": "consolidated_net_sales", "kind": "baby_family", "value_ref": {"evidence_id": "baby_family"}},
+    {"id": "corporate-to-total", "source": "corporate", "target": "consolidated_net_sales", "kind": "corporate", "value_ref": {"evidence_id": "corporate"}},
+    {"id": "rounding-to-total", "source": "rounding_reconciliation", "target": "consolidated_net_sales", "kind": "rounding", "value_ref": {"evidence_id": "rounding_reconciliation"}}
+  ],
+  "reconciliation": {"tolerance": 0.5}
+}

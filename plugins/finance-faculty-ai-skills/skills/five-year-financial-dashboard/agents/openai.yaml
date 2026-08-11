@@ -1,0 +1,4 @@
+interface:
+  display_name: "Five-Year Financial Dashboard"
+  short_description: "Audited five-year financial dashboards"
+  default_prompt: "Use $five-year-financial-dashboard to build a definition-consistent five-year financial dashboard."

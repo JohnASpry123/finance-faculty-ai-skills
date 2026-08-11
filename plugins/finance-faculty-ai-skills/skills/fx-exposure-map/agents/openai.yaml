@@ -1,0 +1,4 @@
+interface:
+  display_name: "FX Exposure Map"
+  short_description: "Filed foreign-exchange exposure maps"
+  default_prompt: "Use $fx-exposure-map to map and reconcile disclosed foreign-exchange exposures."

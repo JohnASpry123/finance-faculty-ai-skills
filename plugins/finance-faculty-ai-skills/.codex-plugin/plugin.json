@@ -1,0 +1,37 @@
+{
+  "name": "finance-faculty-ai-skills",
+  "version": "0.1.0",
+  "description": "Evidence-first financial statement analysis and teaching workflows for finance faculty and students.",
+  "author": {
+    "name": "Finance 310 Faculty Contributors",
+    "url": "https://github.com/JohnASpry123"
+  },
+  "homepage": "https://github.com/JohnASpry123/finance-faculty-ai-skills#readme",
+  "repository": "https://github.com/JohnASpry123/finance-faculty-ai-skills",
+  "license": "MIT",
+  "keywords": [
+    "finance education",
+    "SEC filings",
+    "XBRL",
+    "financial statements",
+    "Sankey diagrams"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Finance Faculty AI Skills",
+    "shortDescription": "Auditable SEC analysis and finance teaching visuals",
+    "longDescription": "Create source-linked financial analyses, reconciliations, formula sheets, and teaching visuals from authoritative SEC filing and XBRL evidence.",
+    "developerName": "Finance 310 Faculty Contributors",
+    "category": "Education",
+    "capabilities": [
+      "Financial analysis",
+      "Data visualization",
+      "Teaching support"
+    ],
+    "defaultPrompt": [
+      "Create a reconciled wide income-statement Sankey from this SEC filing.",
+      "Calculate and explain FCF, ratios, and DuPont ROE from these filings.",
+      "Build a five-year, source-linked financial dashboard for this issuer."
+    ]
+  }
+}

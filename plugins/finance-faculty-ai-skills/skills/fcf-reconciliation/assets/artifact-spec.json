@@ -1,0 +1,14 @@
+{
+  "artifact_type": "fcf_reconciliation",
+  "allowed_forms": ["10-K", "10-Q", "8-K"],
+  "require_sec_authority": true,
+  "default_tolerance": 0.5,
+  "required_identity_ids": [
+    "capital-expenditure-definition",
+    "free-cash-flow",
+    "fcf-margin"
+  ],
+  "required_series_metrics": [],
+  "minimum_series_periods": 0,
+  "recommended_visualization": "cfo_to_fcf_waterfall"
+}

@@ -1,0 +1,14 @@
+{
+  "artifact_type": "debt_maturity_waterfall",
+  "allowed_forms": ["10-K", "10-Q"],
+  "require_sec_authority": true,
+  "default_tolerance": 0.5,
+  "required_identity_ids": [
+    "maturities-to-principal",
+    "principal-to-carrying-value",
+    "current-plus-long-term-debt"
+  ],
+  "required_series_metrics": [],
+  "minimum_series_periods": 0,
+  "recommended_visualization": "chronological_maturity_columns_with_carrying_value_bridge"
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "FCF Reconciliation"
+  short_description: "Audited free-cash-flow reconciliations"
+  default_prompt: "Use $fcf-reconciliation to reconcile operating cash flow, capital expenditures, and free cash flow."

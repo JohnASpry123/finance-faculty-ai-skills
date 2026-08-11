@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "course": {
+    "title": "",
+    "topics": [],
+    "audience": "",
+    "notation_convention": ""
+  },
+  "source_documents": [],
+  "organizing_questions": [],
+  "formulas": [
+    {
+      "id": "course-scoped-formula-id",
+      "name": "",
+      "category": "",
+      "equation_text": "",
+      "expression": {},
+      "variables": [],
+      "result_unit": "other",
+      "display_multiplier": 1,
+      "answer_label": "",
+      "plain_meaning": "",
+      "interpretation": "",
+      "common_mistake": "",
+      "caveats": [],
+      "source": {
+        "document": "",
+        "locator": ""
+      },
+      "verification": {
+        "status": "verified",
+        "method": ""
+      },
+      "tests": []
+    }
+  ]
+}

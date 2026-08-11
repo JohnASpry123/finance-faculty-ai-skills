@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use these skills in teaching or scholarship, cite this software release."
+title: "Finance Faculty AI Skills"
+type: software
+version: 0.1.0
+date-released: 2026-08-11
+license: MIT
+repository-code: "https://github.com/JohnASpry123/finance-faculty-ai-skills"
+url: "https://github.com/JohnASpry123/finance-faculty-ai-skills"
+authors:
+  - name: "Finance 310 Faculty Contributors"
+keywords:
+  - "finance education"
+  - "SEC filings"
+  - "XBRL"
+  - "financial visualization"

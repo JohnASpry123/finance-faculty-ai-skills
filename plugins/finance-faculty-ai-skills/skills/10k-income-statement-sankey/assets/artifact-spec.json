@@ -1,0 +1,16 @@
+{
+  "artifact_type": "10k_income_statement_sankey",
+  "allowed_forms": ["10-K"],
+  "require_sec_authority": true,
+  "default_tolerance": 0.5,
+  "required_identity_ids": [
+    "revenue-to-operating-income",
+    "operating-to-pretax",
+    "pretax-to-net-income",
+    "net-income-attribution"
+  ],
+  "conditional_identity_ids": ["revenue-sources-to-consolidated", "revenue-to-gross-profit"],
+  "required_series_metrics": [],
+  "minimum_series_periods": 0,
+  "recommended_visualization": "wide_combined_revenue_sources_to_net_income_sankey"
+}

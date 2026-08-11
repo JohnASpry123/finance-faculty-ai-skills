@@ -1,0 +1,112 @@
+{
+  "artifact_id": "pg-2025-income-statement-sankey",
+  "title": "Procter & Gamble Income Statement (Fiscal 2025)",
+  "entity": {
+    "name": "The Procter & Gamble Company",
+    "cik": "0000080424",
+    "ticker": "PG",
+    "accession": "0000080424-25-000076",
+    "form": "10-K"
+  },
+  "statement": {
+    "statement_type": "Consolidated Statements of Earnings",
+    "gaap_basis": "U.S. GAAP",
+    "period_start": "2024-07-01",
+    "period_end": "2025-06-30",
+    "currency": "USD",
+    "unit_scale": 1000000,
+    "display_suffix": "M",
+    "consolidation": "The Procter & Gamble Company and subsidiaries",
+    "operations_scope": "Total operations; no discontinued-operations line presented",
+    "rounding_policy": "Audited statement reports USD millions; reconciliation tolerance is 0.5 million"
+  },
+  "taxonomy_decisions": [
+    {
+      "topic": "Revenue concept",
+      "decision": "Use statement fact f-98, us-gaap:Revenues, with consolidated context c-1.",
+      "reason": "This is the exact inline-XBRL fact on the audited NET SALES row; similarly valued facts in MD&A and segment notes are not used."
+    },
+    {
+      "topic": "Pretax income concept",
+      "decision": "Use statement fact f-122, us-gaap:IncomeLossIncludingPortionAttributableToNoncontrollingInterest.",
+      "reason": "The taxonomy label specifies before tax, and the fact is anchored to EARNINGS BEFORE INCOME TAXES on the audited statement."
+    },
+    {
+      "topic": "Gross profit",
+      "decision": "Omit gross profit as a node.",
+      "reason": "P&G does not present a gross-profit subtotal on the audited statement; the visual branches net sales directly to cost of products sold, SG&A, and operating income."
+    },
+    {
+      "topic": "Nonoperating presentation",
+      "decision": "Use a derived pre-tax-sources conservation pool.",
+      "reason": "The pool makes interest income and other income external sources and interest expense a sink without mislabeling the pool as a GAAP subtotal."
+    }
+  ],
+  "presentation_exceptions": [
+    {
+      "item": "Indefinite-lived intangible asset impairment charge",
+      "treatment": "Retain fact f-107 as zero-value evidence and omit a zero-width node/flow.",
+      "effect": "No effect on the fiscal 2025 operating-income identity."
+    }
+  ],
+  "reported_evidence": [
+    {"id": "net_sales", "label": "Net sales", "fact_id": "f-98", "transform": "absolute"},
+    {"id": "cost_of_products_sold", "label": "Cost of products sold", "fact_id": "f-101", "transform": "absolute"},
+    {"id": "sga", "label": "Selling, general and administrative expense", "fact_id": "f-104", "transform": "absolute"},
+    {"id": "impairment", "label": "Indefinite-lived intangible asset impairment charge", "fact_id": "f-107", "transform": "absolute", "notes": "Reported as zero; retained in evidence but omitted from graph."},
+    {"id": "operating_income", "label": "Operating income", "fact_id": "f-110", "transform": "absolute"},
+    {"id": "interest_expense", "label": "Interest expense", "fact_id": "f-113", "transform": "absolute"},
+    {"id": "interest_income", "label": "Interest income", "fact_id": "f-116", "transform": "absolute"},
+    {"id": "other_nonoperating_income", "label": "Other non-operating income, net", "fact_id": "f-119", "transform": "absolute"},
+    {"id": "pretax_income", "label": "Earnings before income taxes", "fact_id": "f-122", "transform": "absolute"},
+    {"id": "income_taxes", "label": "Income taxes", "fact_id": "f-125", "transform": "absolute"},
+    {"id": "net_earnings", "label": "Net earnings", "fact_id": "f-128", "transform": "absolute"},
+    {"id": "noncontrolling_interests", "label": "Net earnings attributable to noncontrolling interests", "fact_id": "f-131", "transform": "absolute"},
+    {"id": "parent_net_earnings", "label": "Net earnings attributable to Procter & Gamble", "fact_id": "f-134", "transform": "absolute"}
+  ],
+  "derived_evidence": [
+    {
+      "id": "pretax_sources",
+      "label": "Pre-tax sources (derived)",
+      "calculation": {
+        "operation": "sum",
+        "terms": [
+          {"evidence_id": "operating_income"},
+          {"evidence_id": "interest_income"},
+          {"evidence_id": "other_nonoperating_income"}
+        ]
+      },
+      "notes": "20,451 + 469 + 154 = 21,074; derived conservation pool, not a GAAP subtotal."
+    }
+  ],
+  "nodes": [
+    {"id": "net_sales", "label": "Net Sales", "stage": 0, "order": 1, "role": "source", "kind": "revenue", "value_ref": {"evidence_id": "net_sales"}},
+    {"id": "cost_of_products_sold", "label": "Cost of Products Sold", "stage": 1, "order": 1, "role": "sink", "kind": "expense", "value_ref": {"evidence_id": "cost_of_products_sold"}},
+    {"id": "sga", "label": "SG&A", "stage": 1, "order": 2, "role": "sink", "kind": "expense", "value_ref": {"evidence_id": "sga"}},
+    {"id": "operating_income", "label": "Operating Income", "stage": 1, "order": 3, "role": "junction", "kind": "profit", "value_ref": {"evidence_id": "operating_income"}},
+    {"id": "interest_income", "label": "Interest Income", "stage": 1, "order": 4, "role": "source", "kind": "nonoperating", "value_ref": {"evidence_id": "interest_income"}},
+    {"id": "other_nonoperating_income", "label": "Other Non-operating Income, Net", "stage": 1, "order": 5, "role": "source", "kind": "nonoperating", "value_ref": {"evidence_id": "other_nonoperating_income"}},
+    {"id": "pretax_sources", "label": "Pre-tax Sources (Derived)", "stage": 2, "order": 1, "role": "junction", "kind": "derived", "value_ref": {"evidence_id": "pretax_sources"}},
+    {"id": "interest_expense", "label": "Interest Expense", "stage": 3, "order": 1, "role": "sink", "kind": "expense", "value_ref": {"evidence_id": "interest_expense"}},
+    {"id": "pretax_income", "label": "Earnings Before Income Taxes", "stage": 3, "order": 2, "role": "junction", "kind": "profit", "value_ref": {"evidence_id": "pretax_income"}},
+    {"id": "income_taxes", "label": "Income Taxes", "stage": 4, "order": 1, "role": "sink", "kind": "tax", "value_ref": {"evidence_id": "income_taxes"}},
+    {"id": "net_earnings", "label": "Net Earnings", "stage": 4, "order": 2, "role": "junction", "kind": "profit", "value_ref": {"evidence_id": "net_earnings"}},
+    {"id": "noncontrolling_interests", "label": "Noncontrolling Interests", "stage": 5, "order": 1, "role": "sink", "kind": "ownership", "value_ref": {"evidence_id": "noncontrolling_interests"}},
+    {"id": "parent_net_earnings", "label": "Net Earnings Attributable to P&G", "stage": 5, "order": 2, "role": "sink", "kind": "profit", "value_ref": {"evidence_id": "parent_net_earnings"}}
+  ],
+  "flows": [
+    {"id": "sales-to-cogs", "source": "net_sales", "target": "cost_of_products_sold", "kind": "expense", "value_ref": {"evidence_id": "cost_of_products_sold"}},
+    {"id": "sales-to-sga", "source": "net_sales", "target": "sga", "kind": "expense", "value_ref": {"evidence_id": "sga"}},
+    {"id": "sales-to-operating-income", "source": "net_sales", "target": "operating_income", "kind": "profit", "value_ref": {"evidence_id": "operating_income"}},
+    {"id": "operating-income-to-pretax-sources", "source": "operating_income", "target": "pretax_sources", "kind": "profit", "value_ref": {"evidence_id": "operating_income"}},
+    {"id": "interest-income-to-pretax-sources", "source": "interest_income", "target": "pretax_sources", "kind": "nonoperating", "value_ref": {"evidence_id": "interest_income"}},
+    {"id": "other-income-to-pretax-sources", "source": "other_nonoperating_income", "target": "pretax_sources", "kind": "nonoperating", "value_ref": {"evidence_id": "other_nonoperating_income"}},
+    {"id": "pretax-sources-to-interest-expense", "source": "pretax_sources", "target": "interest_expense", "kind": "expense", "value_ref": {"evidence_id": "interest_expense"}},
+    {"id": "pretax-sources-to-pretax-income", "source": "pretax_sources", "target": "pretax_income", "kind": "profit", "value_ref": {"evidence_id": "pretax_income"}},
+    {"id": "pretax-income-to-tax", "source": "pretax_income", "target": "income_taxes", "kind": "tax", "value_ref": {"evidence_id": "income_taxes"}},
+    {"id": "pretax-income-to-net-earnings", "source": "pretax_income", "target": "net_earnings", "kind": "profit", "value_ref": {"evidence_id": "net_earnings"}},
+    {"id": "net-earnings-to-nci", "source": "net_earnings", "target": "noncontrolling_interests", "kind": "ownership", "value_ref": {"evidence_id": "noncontrolling_interests"}},
+    {"id": "net-earnings-to-parent", "source": "net_earnings", "target": "parent_net_earnings", "kind": "profit", "value_ref": {"evidence_id": "parent_net_earnings"}}
+  ],
+  "reconciliation": {"tolerance": 0.5}
+}

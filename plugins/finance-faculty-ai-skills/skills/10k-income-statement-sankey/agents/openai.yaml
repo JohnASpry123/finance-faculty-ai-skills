@@ -1,0 +1,4 @@
+interface:
+  display_name: "10-K Income Statement Sankey"
+  short_description: "Audited 10-K income-statement Sankeys"
+  default_prompt: "Use $10k-income-statement-sankey to create a reconciled, source-linked income-statement Sankey."
